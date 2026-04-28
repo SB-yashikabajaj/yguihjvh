@@ -1,0 +1,28 @@
+{
+  "name": "yguihjvh",
+  "description": "",
+  "spectralExtends": [],
+  "extends": [],
+  "formats": [
+    "oas2",
+    "oas3",
+    "oas3.0",
+    "oas3.1"
+  ],
+  "aliases": {
+    "": {
+      "id": "8S2V1OFk-40O8VOQctTa7",
+      "targets": []
+    }
+  },
+  "rules": {},
+  "x-embeddedFunctions": [
+    {
+      "id": "_MuOGGTEsYJin_-sGia33",
+      "extendedFrom": "",
+      "name": "new-function",
+      "content": "import { createRulesetFunction } from '@stoplight/spectral-core';\n\nexport default createRulesetFunction(\n  {\n    input: null,\n    options: {\n      type: \"object\",\n      additionalProperties: false,\n\n      properties: {\n        exceptions: {\n          type: \"array\",\n\n          items: {\n            type: \"string\"\n          }\n        }\n      }\n    },\n  },\n  // https://github.com/stoplightio/spectral/blob/develop/docs/guides/5-custom-functions.md#writing-functions\n  function new_function(input, options, context) {},\n);"
+    }
+  ],
+  "extendedDefault": false
+}
