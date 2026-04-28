@@ -1,0 +1,619 @@
+{
+  "swagger": "2.0",
+  "x-stoplight": {
+    "id": "ydt6njcaoe4wc"
+  },
+  "info": {
+    "title": "2.0",
+    "version": "1.0"
+  },
+  "host": "localhost:3000",
+  "schemes": [
+    "http"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "paths": {
+    "/users/{userId}": {
+      "parameters": [
+        {
+          "type": "string",
+          "name": "userId",
+          "in": "path",
+          "required": true
+        },
+        {
+          "type": "integer",
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "description": "Id of an existing user."
+        }
+      ],
+      "get": {
+        "summary": "Get User Info by User ID",
+        "tags": [],
+        "responses": {
+          "200": {
+            "description": "User Found",
+            "schema": {
+              "$ref": "#/definitions/User"
+            },
+            "examples": {
+              "Get User Alice Smith": {
+                "id": 142,
+                "firstName": "Alice",
+                "lastName": "Smith",
+                "email": "alice.smith@gmail.com",
+                "dateOfBirth": "1997-10-31",
+                "emailVerified": true,
+                "signUpDate": "2019-08-24"
+              }
+            }
+          },
+          "404": {
+            "description": "User Not Found",
+            "schema": {
+              "type": "null"
+            },
+            "examples": {}
+          }
+        },
+        "operationId": "get-users-userId",
+        "description": "Retrieve the information of the user with the matching user ID.",
+        "x-stoplight": {
+          "id": "chja0f6v14m1d"
+        }
+      },
+      "patch": {
+        "summary": "Update User Information",
+        "operationId": "patch-users-userId",
+        "responses": {
+          "200": {
+            "description": "User Updated",
+            "schema": {
+              "$ref": "#/definitions/User"
+            },
+            "examples": {
+              "Update User Rebecca Baker": {
+                "id": 13,
+                "firstName": "Rebecca",
+                "lastName": "Baker",
+                "email": "rebecca@gmail.com",
+                "dateOfBirth": "1985-10-02",
+                "emailVerified": false,
+                "createDate": "2019-08-24"
+              }
+            }
+          },
+          "404": {
+            "description": "User Not Found",
+            "schema": {
+              "type": "null"
+            }
+          },
+          "409": {
+            "description": "Email Already Taken",
+            "schema": {
+              "type": "null"
+            }
+          }
+        },
+        "description": "Update the information of an existing user.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "description": "If a new email is given, the user's email verified property will be set to false."
+                },
+                "dateOfBirth": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Patch user properties to update.",
+            "x-examples": {
+              "Update First Name": {
+                "firstName": "Rebecca"
+              },
+              "Update Email": {
+                "email": "rebecca@gmail.com"
+              },
+              "Update Last Name & Date of Birth": {
+                "lastName": "Baker",
+                "dateOfBirth": "1985-10-02"
+              }
+            }
+          }
+        ],
+        "x-stoplight": {
+          "id": "lxtr85dcfijac"
+        }
+      },
+      "delete": {
+        "summary": "Your DELETE endpoint",
+        "tags": [],
+        "responses": {},
+        "operationId": "delete-users-userId",
+        "x-stoplight": {
+          "id": "9exvfmsxrkkgy"
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sadefrgt": {
+                  "type": "array",
+                  "x-stoplight": {
+                    "id": "53ujnllqvc2r5"
+                  },
+                  "items": {
+                    "$ref": "#/definitions/model1234"
+                  }
+                },
+                "asd": {
+                  "type": "object",
+                  "x-stoplight": {
+                    "id": "t4w4esh9r15mh"
+                  },
+                  "additionalProperties": {
+                    "$ref": "https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110"
+                  }
+                },
+                "f": {
+                  "type": "array",
+                  "x-stoplight": {
+                    "id": "0lrp7scncxom0"
+                  },
+                  "items": {
+                    "$ref": "../models/model2134.yaml"
+                  }
+                },
+                "sadfgadcsdfgh": {
+                  "type": "string",
+                  "x-stoplight": {
+                    "id": "9z5ncoudo90b6"
+                  }
+                },
+                "wdasefr": {
+                  "type": "number",
+                  "x-stoplight": {
+                    "id": "722v9d62nod13"
+                  }
+                },
+                "gh": {
+                  "x-stoplight": {
+                    "id": "0e6y6a8a536ks"
+                  },
+                  "enum": []
+                }
+              }
+            },
+            "x-examples": {
+              "Example 1": {
+                "sadefrgt": [
+                  {
+                    "id": {
+                      "id": {},
+                      "edrfgb": [
+                        {
+                          "message": {}
+                        }
+                      ],
+                      "erftg": 0,
+                      "ew": 0,
+                      "drftg": true,
+                      "rfetgb": "string",
+                      "rfg": null,
+                      "efdvg": {
+                        "property1": {
+                          "property1": [
+                            "string"
+                          ],
+                          "property2": [
+                            "string"
+                          ]
+                        },
+                        "property2": {
+                          "property1": [
+                            "string"
+                          ],
+                          "property2": [
+                            "string"
+                          ]
+                        }
+                      },
+                      "wde": {
+                        "edsfrgtyh": "string",
+                        "ewfrdgtyh": "string",
+                        "esdfrgth": "string",
+                        "esdrftgyh": "string"
+                      }
+                    },
+                    "adsfghn": [
+                      {
+                        "message": {}
+                      }
+                    ],
+                    "asd": 0,
+                    "frgt": 0,
+                    "dwasefrgd": true,
+                    "f": "string",
+                    "afegrsgh": null,
+                    "efsdrfg": {
+                      "property1": {
+                        "id": 0,
+                        "firstName": "string",
+                        "lastName": "string",
+                        "email": "user@example.com",
+                        "dateOfBirth": "1997-10-31",
+                        "emailVerified": true,
+                        "createDate": "2019-08-24"
+                      },
+                      "property2": {
+                        "id": 0,
+                        "firstName": "string",
+                        "lastName": "string",
+                        "email": "user@example.com",
+                        "dateOfBirth": "1997-10-31",
+                        "emailVerified": true,
+                        "createDate": "2019-08-24"
+                      }
+                    }
+                  }
+                ],
+                "asd": {
+                  "property1": {
+                    "visitors": 0,
+                    "visits": 0,
+                    "signups": 0,
+                    "conversions": 0,
+                    "revenue": 0,
+                    "visitorsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "visitsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "signupsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "conversionsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "revenueByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ]
+                  },
+                  "property2": {
+                    "visitors": 0,
+                    "visits": 0,
+                    "signups": 0,
+                    "conversions": 0,
+                    "revenue": 0,
+                    "visitorsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "visitsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "signupsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "conversionsByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ],
+                    "revenueByDate": [
+                      {
+                        "date": "string",
+                        "count": 0
+                      }
+                    ]
+                  }
+                },
+                "f": [
+                  {
+                    "id": {},
+                    "edrfgb": [
+                      {
+                        "message": {}
+                      }
+                    ],
+                    "erftg": 0,
+                    "ew": 0,
+                    "drftg": true,
+                    "rfetgb": "string",
+                    "rfg": null,
+                    "efdvg": {
+                      "property1": {
+                        "property1": [
+                          "string"
+                        ],
+                        "property2": [
+                          "string"
+                        ]
+                      },
+                      "property2": {
+                        "property1": [
+                          "string"
+                        ],
+                        "property2": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "wde": {
+                      "edsfrgtyh": "string",
+                      "ewfrdgtyh": "string",
+                      "esdfrgth": "string",
+                      "esdrftgyh": "string"
+                    }
+                  }
+                ],
+                "sadfgadcsdfgh": "string",
+                "wdasefr": 0,
+                "gh": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/user": {
+      "post": {
+        "summary": "Create New User",
+        "operationId": "post-user",
+        "responses": {
+          "200": {
+            "description": "User Created",
+            "schema": {
+              "$ref": "#/definitions/User"
+            }
+          },
+          "400": {
+            "description": "Missing Required Information",
+            "schema": {
+              "type": "null"
+            }
+          },
+          "409": {
+            "description": "Email Already Taken",
+            "schema": {
+              "type": "null"
+            }
+          }
+        },
+        "description": "Create a new user.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "dateOfBirth": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "firstName",
+                "lastName",
+                "email",
+                "dateOfBirth"
+              ]
+            },
+            "description": "Post the necessary fields for the API to create a new user.",
+            "x-examples": {
+              "Create User Bob Fellow": {
+                "firstName": "Bob",
+                "lastName": "Fellow",
+                "email": "bob.fellow@gmail.com",
+                "dateOfBirth": "1996-08-24"
+              }
+            }
+          }
+        ],
+        "x-stoplight": {
+          "id": "itd0gp0k1cx4a"
+        }
+      },
+      "delete": {
+        "summary": "Your DELETE endpoint",
+        "tags": [],
+        "responses": {},
+        "operationId": "delete-user",
+        "x-stoplight": {
+          "id": "d74otvoup1jfb"
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "User": {
+      "title": "User",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Unique identifier for the given user.",
+          "x-stoplight": {
+            "id": "l71sgd0evx8sy"
+          }
+        },
+        "firstName": {
+          "type": "string",
+          "x-stoplight": {
+            "id": "0flynxxmg9aqe"
+          }
+        },
+        "lastName": {
+          "type": "string",
+          "x-stoplight": {
+            "id": "ne72j0oov816t"
+          }
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "x-stoplight": {
+            "id": "uhbqjj7d3my7a"
+          }
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "example": "1997-10-31",
+          "x-stoplight": {
+            "id": "1btiilie4cqe4"
+          }
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Set to true if the user's email has been verified.",
+          "x-stoplight": {
+            "id": "zv72olpuelt3a"
+          }
+        },
+        "createDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date that the user was created.",
+          "x-stoplight": {
+            "id": "jpx6139ztmjc4"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "emailVerified"
+      ],
+      "x-stoplight": {
+        "id": "r7vbsz61itczh"
+      }
+    },
+    "model1234": {
+      "title": "model1234",
+      "x-stoplight": {
+        "id": "slupv1lfm66fc"
+      },
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../models/model2134.yaml"
+        },
+        "adsfghn": {
+          "type": "array",
+          "items": {
+            "$ref": "https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Address?mid=41945"
+          }
+        },
+        "asd": {
+          "type": "integer",
+          "x-stoplight": {
+            "id": "dz5fe6qyanpyw"
+          }
+        },
+        "frgt": {
+          "type": "number",
+          "x-stoplight": {
+            "id": "kl56e4zw9edpt"
+          }
+        },
+        "dwasefrgd": {
+          "type": "boolean",
+          "x-stoplight": {
+            "id": "3jzxv3rswidhz"
+          }
+        },
+        "f": {
+          "type": "string",
+          "x-stoplight": {
+            "id": "zbycylkon40vp"
+          }
+        },
+        "afegrsgh": {
+          "x-stoplight": {
+            "id": "20k1kobfx31bp"
+          },
+          "enum": []
+        },
+        "efsdrfg": {
+          "type": "object",
+          "x-stoplight": {
+            "id": "mq0v1mdm9tt10"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/User"
+          }
+        }
+      }
+    }
+  }
+}

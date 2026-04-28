@@ -1,0 +1,435 @@
+openapi: 3.1.0
+x-stoplight:
+  id: tfyinlyict479
+info:
+  title: '3.1'
+  version: '1.0'
+  description: '    '
+servers:
+  - url: 'http://localhost:3000'
+paths:
+  '/users/{userId}':
+    parameters:
+      - schema:
+          type: string
+        name: userId
+        in: path
+        required: true
+      - schema:
+          type: integer
+        name: userId
+        in: path
+        required: true
+        description: Id of an existing user.
+    get:
+      summary: Get User Info by User ID
+      tags: []
+      responses:
+        '200':
+          description: User Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              examples:
+                Get User Alice Smith:
+                  value:
+                    id: 142
+                    firstName: Alice
+                    lastName: Smith
+                    email: alice.smith@gmail.com
+                    dateOfBirth: '1997-10-31'
+                    emailVerified: true
+                    signUpDate: '2019-08-24'
+        '404':
+          description: User Not Found
+      operationId: get-users-userId
+      description: Retrieve the information of the user with the matching user ID.
+      x-stoplight:
+        id: sbrs0a5vypcbc
+    patch:
+      summary: Update User Information
+      operationId: patch-users-userId
+      responses:
+        '200':
+          description: User Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              examples:
+                Updated User Rebecca Baker:
+                  value:
+                    id: 13
+                    firstName: Rebecca
+                    lastName: Baker
+                    email: rebecca@gmail.com
+                    dateOfBirth: '1985-10-02'
+                    emailVerified: false
+                    createDate: '2019-08-24'
+        '404':
+          description: User Not Found
+        '409':
+          description: Email Already Taken
+      description: Update the information of an existing user.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                email:
+                  type: string
+                  description: 'If a new email is given, the user''s email verified property will be set to false.'
+                dateOfBirth:
+                  type: string
+            examples:
+              Update First Name:
+                value:
+                  firstName: Rebecca
+              Update Email:
+                value:
+                  email: rebecca@gmail.com
+              Update Last Name & Date of Birth:
+                value:
+                  lastName: Baker
+                  dateOfBirth: '1985-10-02'
+        description: Patch user properties to update.
+      x-stoplight:
+        id: 5lc84ux8smav5
+    delete:
+      summary: Your DELETE endpoint
+      tags: []
+      responses:
+        '101':
+          description: Switching Protocols
+      operationId: delete-users-userId
+      x-stoplight:
+        id: qhpdzu2bgxdw3
+      requestBody:
+        content:
+          application/javascript:
+            schema:
+              type: object
+              properties:
+                defrtbg:
+                  type: object
+                  x-stoplight:
+                    id: xc9p3y8icrnto
+                ewdrftgyh:
+                  type: array
+                  x-stoplight:
+                    id: 8vcqy1qxonwf7
+                  items:
+                    $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110'
+                    x-stoplight:
+                      id: 57wvi2wk5u2uq
+                erfgt:
+                  type: integer
+                  x-stoplight:
+                    id: z6bgb5d3tqu5y
+                bh:
+                  type: number
+                  x-stoplight:
+                    id: e5r9ggsvakji9
+                edfrgvbhn:
+                  type: string
+                  x-stoplight:
+                    id: m9oeaj3xtoc7l
+                edfrgvb:
+                  type: boolean
+                  x-stoplight:
+                    id: e7yzh1o36qnqp
+                'efrgb ':
+                  x-stoplight:
+                    id: 0e6q5d5u6fg6p
+                  enum:
+                    - edfrvgbhn
+                efrgbhn:
+                  type: object
+                  x-stoplight:
+                    id: feq0dx06q5b2e
+                  additionalProperties:
+                    $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Order'
+                    x-stoplight:
+                      id: 6ij4yswhi0pjg
+                edsrfgh:
+                  x-stoplight:
+                    id: r9eliorv3ij09
+                  oneOf:
+                    - x-stoplight:
+                        id: y0btv7io0dqdc
+                      properties:
+                        'sdcxfvb ':
+                          type: string
+                          x-stoplight:
+                            id: qxdowq0lh5mj3
+                    - x-stoplight:
+                        id: y09ynf3zf6qxw
+                      properties:
+                        sdcfv:
+                          type: string
+                          x-stoplight:
+                            id: 7xl9a09ii448c
+                  type: object
+            examples:
+              Example 1:
+                value:
+                  defrtbg: {}
+                  ewdrftgyh:
+                    - id: string
+                      url: string
+                  erfgt: 0
+                  bh: 0
+                  edfrgvbhn: string
+                  edfrgvb: true
+                  'efrgb ': edfrvgbhn
+                  efrgbhn:
+                    property1: null
+                    property2: null
+                  edsrfgh:
+                    'sdcxfvb ': string
+          application/xml:
+            schema:
+              $ref: ../models/model2134.yaml
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Address?mid=41945'
+  /user:
+    post:
+      summary: Create New User
+      operationId: post-user
+      responses:
+        '200':
+          description: User Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              examples:
+                New User Bob Fellow:
+                  value:
+                    id: 12
+                    firstName: Bob
+                    lastName: Fellow
+                    email: bob.fellow@gmail.com
+                    dateOfBirth: '1996-08-24'
+                    emailVerified: false
+                    createDate: '2020-11-18'
+        '400':
+          description: Missing Required Information
+        '409':
+          description: Email Already Taken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                email:
+                  type: string
+                dateOfBirth:
+                  type: string
+                  format: date
+              required:
+                - firstName
+                - lastName
+                - email
+                - dateOfBirth
+            examples:
+              Create User Bob Fellow:
+                value:
+                  firstName: Bob
+                  lastName: Fellow
+                  email: bob.fellow@gmail.com
+                  dateOfBirth: '1996-08-24'
+        description: Post the necessary fields for the API to create a new user.
+      description: Create a new user.
+      x-stoplight:
+        id: wb0hyahz7rgcd
+    delete:
+      summary: Your DELETE endpoint
+      tags: []
+      responses: {}
+      operationId: delete-user
+      x-stoplight:
+        id: ir9v5wgbbstu0
+      requestBody:
+        content:
+          application/postscript:
+            schema:
+              type: object
+              properties:
+                dcfvgbh:
+                  type: array
+                  x-stoplight:
+                    id: 1e5kx7auby0nm
+                  items:
+                    $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Order?mid=42387'
+                    x-stoplight:
+                      id: sni5d4mjv8r6a
+                edrftgbh:
+                  type: object
+                  x-stoplight:
+                    id: 0jyaswsekdiyx
+                  additionalProperties:
+                    $ref: '#/components/schemas/model'
+                    x-stoplight:
+                      id: 7207uga0kr3sh
+                sdcfvg:
+                  $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Address?mid=41945'
+                  x-stoplight:
+                    id: g54epids1ldbr
+          application/javascript:
+            schema:
+              type: array
+              items:
+                $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110'
+                x-stoplight:
+                  id: hrcerl8tokmsa
+          application/EDI-X12:
+            schema:
+              type: object
+              additionalProperties:
+                $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?deref=bundle'
+                x-stoplight:
+                  id: 2tkl4tpfmh63s
+components:
+  schemas:
+    User:
+      title: User
+      type: object
+      description: ''
+      examples:
+        - id: 142
+          firstName: Alice
+          lastName: Smith
+          email: alice.smith@gmail.com
+          dateOfBirth: '1997-10-31'
+          emailVerified: true
+          signUpDate: '2019-08-24'
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the given user.
+          x-stoplight:
+            id: 8szjxzwkmlphk
+        firstName:
+          type: string
+          x-stoplight:
+            id: aakt0rwlcsx9p
+        lastName:
+          type: string
+          x-stoplight:
+            id: w8y04leheuds8
+        email:
+          type: string
+          format: email
+          x-stoplight:
+            id: 7cq2nf7ksyqhq
+        dateOfBirth:
+          type: string
+          format: date
+          example: '1997-10-31'
+          x-stoplight:
+            id: wc8oz86245ufh
+        emailVerified:
+          type: boolean
+          description: Set to true if the user's email has been verified.
+          x-stoplight:
+            id: ycl5wis3f3cmc
+        createDate:
+          type: string
+          format: date
+          description: The date that the user was created.
+          x-stoplight:
+            id: 24h8hut6san97
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
+        - emailVerified
+      x-stoplight:
+        id: r22g7l896ph4i
+    model:
+      title: model
+      x-stoplight:
+        id: pk0wdvnnkty4m
+      type: object
+      properties:
+        id:
+          type: object
+          x-stoplight:
+            id: lv60cdlq7zv4s
+        edrfgb:
+          type: array
+          x-stoplight:
+            id: hxvt34bofz66c
+          items:
+            $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Address?mid=41945'
+            x-stoplight:
+              id: k1obs4i9qksdd
+        erftg:
+          type: integer
+          x-stoplight:
+            id: ade3p1123p2cp
+        ew:
+          type: number
+          x-stoplight:
+            id: rlkgpmbf4qw43
+        drftg:
+          type: boolean
+          x-stoplight:
+            id: 7g42c7mrheboi
+        rfetgb:
+          type: string
+          x-stoplight:
+            id: zxjqsih5k3xkr
+        rfg:
+          x-stoplight:
+            id: qtt8e374xbufw
+          enum: []
+        efdvg:
+          type: object
+          x-stoplight:
+            id: k7njkn4fdcovs
+          additionalProperties:
+            $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110'
+            x-stoplight:
+              id: skyc2jkmnm2c6
+        wde:
+          x-stoplight:
+            id: fnv7ukrg6q4ju
+          allOf:
+            - x-stoplight:
+                id: znete5ovnzupf
+              properties:
+                edsfrgtyh:
+                  type: string
+                  x-stoplight:
+                    id: 7us0qsh39g4nj
+                ewfrdgtyh:
+                  type: string
+                  x-stoplight:
+                    id: zykyahgkkz7zj
+            - x-stoplight:
+                id: kvmiocslojm4p
+              properties:
+                esdfrgth:
+                  type: string
+                  x-stoplight:
+                    id: aont7vnuf7vi7
+                esdrftgyh:
+                  type: string
+                  x-stoplight:
+                    id: fhsddq3fmh2ce
+          type: object

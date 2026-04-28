@@ -1,0 +1,2 @@
+import ruleset from "https://on-prem-stable-airgap.stoplight-dev.com/api/v1/projects/cHJqOjEyMQ/spectral.js?branch_slug=main&token=ef1e29db-4f71-42e5-9975-47e79c32201b";
+export default { extends: ruleset };

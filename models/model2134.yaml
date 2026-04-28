@@ -1,0 +1,72 @@
+title: model2134
+x-stoplight:
+  id: marsxdmdw3iky
+type: object
+properties:
+  id:
+    type: object
+    x-stoplight:
+      id: k8uh4ncznm0it
+  edrfgb:
+    type: array
+    x-stoplight:
+      id: 9kwk89p7ynaky
+    items:
+      $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Order?mid=42387'
+      x-stoplight:
+        id: cr8kwt21tpoh5
+  erftg:
+    type: integer
+    x-stoplight:
+      id: x6msi4pc8bemu
+  ew:
+    type: number
+    x-stoplight:
+      id: snl5ls79fc1ll
+  drftg:
+    type: boolean
+    x-stoplight:
+      id: s2t6ep1rrd6i5
+  rfetgb:
+    type: string
+    x-stoplight:
+      id: zipz95s4nlbad
+  rfg:
+    x-stoplight:
+      id: 9ynzfws9kcppx
+    enum: []
+  efdvg:
+    type: object
+    x-stoplight:
+      id: sk2jpew8uomg4
+    additionalProperties:
+      $ref: 'https://stoplight.io/api/v1/projects/persistentteams/my-dl/nodes/reference/tesing-dl-inproject.json/components/schemas/Payment?mid=42110'
+      x-stoplight:
+        id: np8y6np8l0kzt
+  wde:
+    x-stoplight:
+      id: o7g8muz8bqdgp
+    allOf:
+      - x-stoplight:
+          id: njc73tl1hhkqu
+        properties:
+          edsfrgtyh:
+            type: string
+            x-stoplight:
+              id: y4o97sj3517v8
+          ewfrdgtyh:
+            type: string
+            x-stoplight:
+              id: jbwb8zl79uka9
+      - x-stoplight:
+          id: bwioroegawhlw
+        properties:
+          esdfrgth:
+            type: string
+            x-stoplight:
+              id: 4ayrali9gisrd
+          esdrftgyh:
+            type: string
+            x-stoplight:
+              id: sxeerltzmidfi
+    type: object
